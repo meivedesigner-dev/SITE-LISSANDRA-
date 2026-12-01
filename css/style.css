@@ -906,3 +906,6 @@ h1 em, h2 em, h3 em { color: var(--vinho-claro); }
 .mech--light .tries s { color: var(--tinta); }
 .mech--light .tries s::after { background: var(--vinho-claro); }
 .mech--light .giant { color: var(--vinho); opacity: .06; -webkit-text-stroke: 0; }
+.home-legal { background: var(--preto); text-align: center; padding: 18px 16px 22px; font-size: .78rem; letter-spacing: .08em; }
+.home-legal a { color: var(--perola-60); text-underline-offset: 4px; }
+.home-legal a:hover { color: var(--perola); }
