@@ -447,3 +447,21 @@ const CONFIG = {
   // O script é carregado com "defer": o HTML já está pronto aqui.
   initAnimations();
 })();
+
+/* Vídeo de apresentação: toca com som ao clicar */
+(function () {
+  var box = document.querySelector("[data-intro-video]");
+  if (!box) return;
+  var v = box.querySelector("video"), btn = box.querySelector(".intro-video__play");
+  btn.addEventListener("click", function () {
+    v.controls = true;
+    box.classList.add("is-playing");
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { box.classList.remove("is-playing"); });
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (!e.isIntersecting && !v.paused) v.pause(); });
+    }, { threshold: 0.2 }).observe(box);
+  }
+})();
